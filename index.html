@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Akku ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffd9ec, #d9ecff);
+      color: #4a2b3c;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 24px 18px 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+
+    .title {
+      color: #ff4f94;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .main-photo,
+    .gallery-photo {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 22px;
+      object-fit: cover;
+      margin: 14px auto;
+      display: block;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff5f9c, #ff8db8);
+      color: white;
+      padding: 12px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 8px 18px rgba(255, 95, 156, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .step-card {
+      background: white;
+      border-radius: 24px;
+      padding: 18px 16px 22px;
+      margin-top: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      animation: fadeUp 0.5s ease;
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      color: #ff4f94;
+      margin-bottom: 10px;
+    }
+
+    .step-text {
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .reason-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      text-align: left;
+    }
+
+    .reason-list li {
+      background: #fff4fa;
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+
+    .next-btn {
+      margin-top: 18px;
+    }
+
+    .funny-area {
+      position: relative;
+      min-height: 180px;
+      margin-top: 14px;
+    }
+
+    #moveBtn {
+      position: absolute;
+      left: 50%;
+      top: 60px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .final-message {
+      font-size: 1.02rem;
+      line-height: 1.9;
+      white-space: pre-line;
+      background: #fff8fc;
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-top: 14px;
+    }
+
+    .small-note {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-top: 10px;
+    }
+
+    #hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      animation: floatUp linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.85;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sticker {
+      font-size: 1.4rem;
+      margin: 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts"></div>
+
+  <div class="page">
+    <div class="container">
+      <!-- START SCREEN -->
+      <div id="startScreen">
+        <div class="title">Hii Akku 💖</div>
+        <p class="subtitle">Apnar Jonno chotto ekta gift🥱</p>
+        <img src="photo1.jpg" alt="Akku" class="main-photo" />
+        <p class="small-note">Happy 4th Anniversary, my cute little world ✨</p>
+        <button onclick="startSurprise()">Click to start</button>
+      </div>
+
+      <!-- MAIN SEQUENTIAL SECTION -->
+      <div id="mainSection" class="hidden">
+        <h1 class="title">Happy 4th Anniversary ❤️</h1>
+        <p class="subtitle">
+          For my Akku <span class="sticker">🎀</span>
+          <span class="sticker">💞</span>
+          <span class="sticker">🌷</span>
+        </p>
+
+        <!-- STEP 1 -->
+        <div id="step1" class="step-card">
+          <div class="step-title">💌 A message for you</div>
+          <button onclick="openStepContent(1)">Open this</button>
+
+          <div id="step1Content" class="hidden">
+            <p class="step-text">
+You came into my life quietly, but changed everything beautifully ❤️
+            </p>
+            <button class="next-btn" onclick="goNext(2)">Next ➜</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" class="step-card hidden">
+          <div class="step-title">💖 Why I love you</div>
+          <button onclick="openStepContent(2)">Open this</button>
+
+          <div id="step2Content" class="hidden">
+            <div id="loveList">
+  <p id="loveText"></p>
+  <button id="loveNextBtn" onclick="nextLove()">Next ❤️</button>
+</div>
+
+        <!-- STEP 3 -->
+        <div id="step3" class="step-card hidden">
+          <div class="step-title">📸 Our moments</div>
+          <button onclick="openStepContent(3)">Open this</button>
+
+          <div id="step3Content" class="hidden">
+            <p class="step-text"><strong>The first time we met ❤️</strong></p>
+            <img src="photo2.jpg" alt="First meet" class="gallery-photo" />
+            <p class="small-note">The beginning of everything…</p>
+
+            <img src="photo3.jpg" alt="Memory 1" class="gallery-photo" />
+            <img src="photo4.jpg" alt="Memory 2" class="gallery-photo" />
+            <img src="photo5.jpg" alt="Memory 3" class="gallery-photo" />
+
+            <button class="next-btn" onclick="goNext(4)">Next ➜</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+<div id="step4" class="step-card hidden">
+  <div class="step-title">😂 Click koris na ree</div>
+  <button onclick="openStepContent(4)">Open this</button>
+
+  <div id="step4Content" class="hidden">
+    <p class="step-text">Mana korsi naa😩 </p>
+    <div class="funny-area" id="funnyArea">
+      <button id="moveBtn" onclick="moveButton()">Koris naaaaaa 😏</button>
+    </div>
+    <button id="funnyNextBtn" class="next-btn hidden" onclick="goNext(5)">Next ➜</button>
+  </div>
+</div>
+
+        <!-- STEP 5 -->
+        <div id="step5" class="step-card hidden">
+          <div class="step-title">🌸 One last surprise</div>
+          <button onclick="openStepContent(5)">Open this 💖</button>
+
+          <div id="step5Content" class="hidden">
+            <img src="photo7.jpg" alt="Final photo" class="gallery-photo" />
+            <div class="final-message">
+Happy Anniversary, আমার লাল পরী ❤️
+এই চারটা বছর তোমার সাথে আমার জীবনের সবচেয়ে সুন্দর সময় কেটেছে।
+তুমি আমার জীবনে আসার পর আমার জীবন আরও সুন্দর হয়ে গেছে।
+সবসময় আমার পাশে থাকার জন্য, আমাকে এত ভালোবাসার জন্য তোমাকে অনেক ধন্যবাদ।
+তোমার সাথে কাটানো প্রতিটা মুহূর্ত আমার খুব প্রিয়।
+আমি তোমাকে অনেক অনেক ভালোবাসি। ❤️
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+<audio id="finalMusic">
+  <source src="finalMusic.mp3" type="audio/mpeg">
+</audio>
+  <script>
+    function startSurprise() {
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("mainSection").classList.remove("hidden");
+
+      const music = document.getElementById("music");
+      music.volume = 0.35;
+      music.play().catch(() => {});
+    }
+
+    function openStepContent(stepNumber) {
+      const content = document.getElementById("step" + stepNumber + "Content");
+      content.classList.remove("hidden");
+if (stepNumber === 2 && loveIndex === 0) {
+  nextLove(); }
+if (stepNumber === 5) {
+  const bgMusic = document.getElementById("music");
+  const finalMusic = document.getElementById("finalMusic");
+
+  bgMusic.pause();
+  finalMusic.currentTime = 0;
+  finalMusic.play();
+}
+
+    }
+
+    function goNext(nextStepNumber) {
+      const nextStep = document.getElementById("step" + nextStepNumber);
+      nextStep.classList.remove("hidden");
+      nextStep.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    let moveCount = 0;
+
+function moveButton(){
+const btn = document.getElementById("moveBtn");
+const area = document.getElementById("funnyArea");
+
+const messages = [
+"Koris naaaaaa 😏",
+"Arey koris na ar 🤭",
+"Abar korbe sheyy 😂"
+];
+
+if(moveCount < 2){
+const x = Math.random() * (area.clientWidth - 80);
+const y = Math.random() * (area.clientHeight - 40);
+
+btn.style.left = x + "px";
+btn.style.top = y + "px";
+
+moveCount++;
+btn.innerText = messages[moveCount];
+
+}else{
+alert("Jantam khulbi, ei ne I love you 😘😘😘😘");
+document.getElementById("funnyNextBtn").classList.remove("hidden");
+}
+}
+
+setInterval(()=>{
+let heart = document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+document.getElementById("hearts").appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = ["❤️", "💖", "💕", "💗"][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 14 + Math.random() * 18 + "px";
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 500);
+let loveIndex = 0;
+
+const loveLines = [
+  "তোমার হাসিটা — এক মুহূর্তেই আমার মনটা ভালো করে দেয়",
+  "তুমি যেভাবে আমার খেয়াল রাখো",
+  "তোমার ছোট ছোট মিষ্টি অভ্যাসগুলো",
+  "তুমি রাগ করলে সেটাও কেমন যেন সুন্দর লাগে 😄",
+  "তুমি যেভাবে সবসময় আমার পাশে থাকো",
+  "তোমার কপালের টিপটা তোমাকে আলাদাভাবে সুন্দর করে তোলে",
+  "তোমার হাসি",
+  "কারণ তুমি তুমি — আর সেটাই আমার কাছে সবচেয়ে প্রিয়"
+];
+
+function nextLove() {
+  const text = document.getElementById("loveText");
+  const btn = document.getElementById("loveNextBtn");
+
+  if (loveIndex < loveLines.length) {
+    text.innerText = loveLines[loveIndex];
+    loveIndex++;
+  } else {
+    btn.innerText = "Next ➜";
+    btn.onclick = function() {
+      goNext(3);
+    };
+  }
+}
+  </script>
+</body>
+</html>
